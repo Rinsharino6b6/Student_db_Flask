@@ -1,0 +1,46 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2>Welcome, {{ username }}!</h2>
+
+<p>Student Management Dashboard</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body">
+
+                <h5>Total Students</h5>
+
+                <h2>{{ total_students }}</h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mt-4">
+
+    <a href="{{ url_for('students.list_students') }}"
+       class="btn btn-primary">
+        View Students
+    </a>
+
+    <a href="{{ url_for('students.add_student_route') }}"
+       class="btn btn-success">
+        Add Student
+    </a>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,71 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Student{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Edit Student</h2>
+
+    <form method="POST"
+          action="{{ url_for('students.edit_student_route', student_id=student.id) }}">
+
+        <div class="mb-3">
+            <label>Student Name</label>
+
+            <input type="text"
+                   name="name"
+                   class="form-control"
+                   value="{{ student.name }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+
+            <input type="email"
+                   name="email"
+                   class="form-control"
+                   value="{{ student.email }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label>Department</label>
+
+            <input type="text"
+                   name="department"
+                   class="form-control"
+                   value="{{ student.department }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label>Academic Year</label>
+
+            <select name="year" class="form-select" required>
+
+                {% for year in range(1, 5) %}
+
+                    <option value="{{ year }}"
+                        {% if student.study_year == year %}selected{% endif %}>
+                        Year {{ year }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Update Student
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

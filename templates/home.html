@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home - Student Management{% endblock %}
+
+{% block content %}
+
+<div class="hero text-center">
+
+    <h1>Student Management System</h1>
+
+    <p class="lead">
+        Manage student information efficiently using Flask and MySQL.
+    </p>
+
+    {% if session.get('user_id') %}
+
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">
+            Go to Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">
+            Login
+        </a>
+
+        <a href="{{ url_for('auth.register') }}" class="btn btn-outline-dark">
+            Register
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
